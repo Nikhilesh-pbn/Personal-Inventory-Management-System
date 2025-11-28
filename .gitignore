@@ -6,3 +6,4 @@ Add-Content -Path .gitignore -Value 'backend/config/serviceAccountKey.json'
 git add .gitignore
 git commit -m "Ignore serviceAccountKey.json"
 backend/config/serviceAccountKey.json
+backend/config/serviceAccountKey.json
