@@ -21,7 +21,6 @@ export const requestForToken = async () => {
         "BM08DcXDJx9D5yfuM8DXxdtNS_hbaOIl2dG3LGXzyDTKtHIFKLQDD3cvww3IAfplze9vZUSKRK-0VHZQ40UWijU",
     });
     if (currentToken) {
-      console.log("FCM Token:", currentToken);
       return currentToken;
     } else {
       console.log(

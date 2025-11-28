@@ -125,7 +125,6 @@ const deleteItem = async (req, res) => {
 
     const { id } = req.params;
 
-    // Fetch the item to delete
     const [itemRows] = await db.execute(
       "SELECT item_name, image_url, user_id FROM items WHERE item_id = ?",
       [id]
@@ -135,14 +134,12 @@ const deleteItem = async (req, res) => {
       return res.status(404).json({ msg: "Item not found." });
     }
 
-    // Ensure user owns the item
     if (itemRows[0].user_id !== u_id) {
       return res
         .status(403)
         .json({ msg: "Forbidden. Cannot delete this item." });
     }
 
-    // Delete image from Cloudinary
     const imageUrl = itemRows[0].image_url;
     const publicId = imageUrl.split("/").pop().split(".")[0];
     const fullPublicId = `inventory_items/${publicId}`;
@@ -163,8 +160,87 @@ const deleteItem = async (req, res) => {
   }
 };
 
+/**
+ * @desc    Delete an inventory item by ID
+ * @route   DELETE /api/inventory/delete/:id
+ * @access  Private
+ */
+
+const getItemById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const [rows] = await db.execute("SELECT * FROM items WHERE item_id = ?", [
+      id,
+    ]);
+    if (rows.length === 0)
+      return res.status(404).json({ msg: "Item not found" });
+    res.json(rows[0]);
+  } catch (err) {
+    console.error("Error fetching item:", err);
+    res.status(500).json({ msg: "Server error" });
+  }
+};
+
+const fetchByCategory = async (req, res) => {
+  try {
+    const { category } = req.query;
+
+    if (!category) {
+      return res.status(400).json({ message: "Category is required" });
+    }
+
+    const query = "SELECT * FROM items WHERE category = ?";
+    const [rows] = await db.execute(query, [category]);
+
+    if (rows.length === 0) {
+      return res
+        .status(404)
+        .json({ message: "No items found for this category" });
+    }
+
+    res.status(200).json(rows);
+  } catch (e) {
+    console.error("Error fetching items by category:", e);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+const searchItems = async (req, res) => {
+  const u_id = req.user?.u_id;
+  if (!u_id) {
+    return res.status(401).json({ msg: "Unauthorized. User not found." });
+  }
+  const { q } = req.query;
+
+  try {
+    if (!q || q.trim() === "") {
+      return res.status(200).json([]);
+    }
+
+    const searchTerm = `%${q}%`;
+    const [rows] = await db.execute(
+      `SELECT item_id, item_name, category, description, purchase_date, expiry_date, image_url, created_at 
+       FROM items 
+       WHERE user_id = ? 
+       AND (item_name LIKE ? 
+       OR category LIKE ? 
+       OR description LIKE ?) 
+       ORDER BY created_at DESC`,
+      [u_id, searchTerm, searchTerm, searchTerm]
+    );
+
+    res.status(200).json(rows);
+  } catch (error) {
+    console.error("Error searching items:", error);
+    res.status(500).json({ message: "Server error while searching items." });
+  }
+};
+
 module.exports = {
   addInventoryItem,
   getAllInventoryItems,
   deleteItem,
+  getItemById,
+  fetchByCategory,
+  searchItems,
 };

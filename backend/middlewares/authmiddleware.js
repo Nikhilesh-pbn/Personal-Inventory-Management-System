@@ -28,7 +28,7 @@ exports.verifyToken = (req, res, next) => {
     req.user = decoded;
     next();
   } catch (err) {
-    console.error("JWT Error:", err.message); // prints malformed
+    console.error("JWT Error:", err.message);
     return res.status(401).json({ message: "Unauthorized. Invalid token" });
   }
 };

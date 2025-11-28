@@ -6,7 +6,6 @@ exports.saveFcmToken = async (req, res) => {
   try {
     const { fcm_token } = req.body;
 
-    // Get userId from the verified token
     const userId = req.user?.u_id;
     if (!userId) {
       return res.status(401).json({ message: "Unauthorized: user not found" });
@@ -91,7 +90,22 @@ exports.getUserNotifications = async (req, res) => {
   }
 };
 
-// Mark a notification as read
+exports.clearAllNotifications = async (req, res) => {
+  try {
+    const u_id = req.user?.u_id;
+    if (!u_id) {
+      return res.status(401).json({ msg: "Unauthorized. User not found." });
+    }
+
+    await db.execute("DELETE FROM notifications WHERE user_id = ?", [u_id]);
+
+    return res.status(200).json({ msg: "All notifications cleared" });
+  } catch (error) {
+    console.error("Error clearing notifications:", error);
+    return res.status(500).json({ msg: "Server error" });
+  }
+};
+
 exports.markAsRead = async (req, res) => {
   try {
     const { id } = req.params;

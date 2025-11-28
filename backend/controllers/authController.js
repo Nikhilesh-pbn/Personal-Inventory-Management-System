@@ -1,5 +1,6 @@
 const { findUserByEmail, createUser } = require("../models/userModel");
 const db = require("../config/db");
+const { sendEmail } = require("../utils/authhelper");
 const { v4: uuidv4 } = require("uuid");
 const {
   checkPassLength,
@@ -12,7 +13,11 @@ const {
 exports.signup = async (req, res) => {
   try {
     const { email, password } = req.body;
-
+    const emailFormat = {
+      to:email,
+      subject:"Welcome to Nexus Inventory! Let's Get You Organized.",
+      
+    }
     const existingUser = await findUserByEmail(email);
     if (existingUser) {
       return res.status(409).json({ message: "User already exists" });
@@ -34,7 +39,7 @@ exports.signup = async (req, res) => {
 
     const userId = uuidv4();
     const newUser = await createUser(email, hashedPassword, userId);
-
+    sendEmail();
     const token = generateJwtToken({ user_id: userId, email });
 
     res.status(201).json({
