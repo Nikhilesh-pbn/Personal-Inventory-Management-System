@@ -11,5 +11,7 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <BrowserRouter>
     <App />
-  </BrowserRouter>
+    console.log("Firebase Project ID:",
+    process.env.REACT_APP_FIREBASE_PROJECT_ID);
+  </BrowserRouter>,
 );
