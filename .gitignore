@@ -1,9 +1,8 @@
-# .gitignore
 node_modules/
 .env
-# from repo root
-Add-Content -Path .gitignore -Value 'backend/config/serviceAccountKey.json'
-git add .gitignore
-git commit -m "Ignore serviceAccountKey.json"
 backend/config/serviceAccountKey.json
-backend/config/serviceAccountKey.json
+# Env files
+.env
+frontend/.env
+backend/.env
+backend/tmp/

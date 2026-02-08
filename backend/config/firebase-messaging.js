@@ -2,13 +2,13 @@ import { initializeApp } from "firebase/app";
 import { getMessaging, getToken, onMessage } from "firebase/messaging";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAFj9I2faORj1CQq4YheKT8x27BHvGJ7JU",
-  authDomain: "inventory-management-sys-8ed46.firebaseapp.com",
-  projectId: "inventory-management-sys-8ed46",
-  storageBucket: "inventory-management-sys-8ed46.firebasestorage.app",
-  messagingSenderId: "760476126900",
-  appId: "1:760476126900:web:e22e72d2bbcfd4343891e1",
-  measurementId: "G-ZY1F8Q5X2W",
+  apiKey: process.env.FIREBASE_APIKEY,
+  authDomain: process.env.FIREBASEAUTHDOMAIN,
+  projectId: process.env.FIREBASE_PROJECTID,
+  storageBucket: process.env.FIREBASE_STORAGEBUCKET,
+  messagingSenderId: process.env.FIREBASE_MESSAGINSENDERID,
+  appId: process.env.FIREBASE_APPID,
+  measurementId: process.env.FIREBASE_MEASUREMENTID,
 };
 
 const app = initializeApp(firebaseConfig);
@@ -24,7 +24,7 @@ export const requestForToken = async () => {
       return currentToken;
     } else {
       console.log(
-        "No registration token available. Request permission to generate one."
+        "No registration token available. Request permission to generate one.",
       );
     }
   } catch (err) {
