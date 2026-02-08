@@ -1,0 +1,199 @@
+.signup-container {
+  display: flex;
+  background-color: var(--bg-color);
+  height: 100vh;
+  justify-content: center;
+}
+
+.left-side-signup {
+  background-color: var(--primary-color);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.signup {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 20px;
+  width: 350px;
+  flex-grow: 1;
+}
+
+.main-heading {
+  font-weight: bold;
+  font-size: 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.email-input,
+.password-input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 3px;
+  border: 1px solid #c2c5cc;
+  outline: #4b6cb7;
+  background-color: var(--bg-color) !important;
+  color: white !important;
+  flex-grow: 1;
+}
+
+.check-box {
+  margin-right: 5px !important;
+  width: 14px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.sub-button {
+  width: 100%;
+  padding: 10px !important;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.password-checklist {
+  list-style: none;
+  padding: 0;
+  font-size: 14px;
+}
+
+.password-checklist li.valid {
+  color: green;
+}
+
+.password-checklist li.invalid {
+  color: red;
+}
+
+.logo-container {
+  width: 150px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.sub-button {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+}
+
+.sub-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.logo-container img {
+  width: 400px;
+  object-fit: contain;
+}
+
+.signup-form {
+  width: 100%;
+}
+
+.greetings {
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+  font-size: 48px;
+  letter-spacing: 0.5;
+  line-height: 62px;
+  padding-bottom: 4px;
+  margin-top: 32px;
+  margin-bottom: 4px;
+}
+.para {
+  color: #ffffff;
+  text-align: center;
+  font-size: 20px;
+  font-weight: normal;
+  opacity: 0.8;
+  letter-spacing: -1;
+}
+
+.small-logo-container {
+  width: 100px;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.small-logo-container img {
+  width: 200px;
+  object-fit: contain;
+}
+
+.form-check-label {
+  font-weight: 600;
+  color: #0d6efd;
+}
+.form-check-input:checked + .form-check-label {
+  color: #198754;
+}
+
+button.disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.check-box-container {
+  display: flex;
+  align-items: center;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.1);
+}
+.show-pass-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.loader {
+  width: 15px;
+  height: 15px;
+  margin-right: 10px;
+  border: 3px solid #fff;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+.message {
+  font-weight: 600;
+  color: #fff;
+  font-size: 13px;
+  padding-bottom: 10px;
+}
+
+label {
+  color: white;
+  font-weight: 600;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg-color) inset; /* Or any other color */
+  -webkit-text-fill-color: white; /* Optional: Change text color */
+}
